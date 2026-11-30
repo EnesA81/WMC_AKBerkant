@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KM3-05 – Vorhersagen prüfen</title>
+    <link rel="stylesheet" href="pruefung.css">
+</head>
+<body>
+    <h1>Flexbox: Vorhersagen prüfen</h1>
+    <p><a href="index.html">Zum Merch-Stand</a> · Berechnungen und Erklärungen stehen in README.md.</p>
+
+    <h2>1. Kopfleiste</h2>
+    <h3>Mit margin-left: auto am Button</h3>
+    <p>Vorhersage: Logo und Navigation links mit 1rem Abstand, Button rechts.</p>
+    <div class="versuchsleiste mit-auto">
+        <span>LOGO</span>
+        <nav>Navigation</nav>
+        <button type="button">Button</button>
+    </div>
+
+    <h3>Ohne margin-left: auto</h3>
+    <p>Vorhersage: Der freie Platz wird gleichmäßig auf beide Zwischenräume verteilt.</p>
+    <div class="versuchsleiste">
+        <span>LOGO</span>
+        <nav>Navigation</nav>
+        <button type="button">Button</button>
+    </div>
+
+    <h2>2. Kartenbreiten im 600px-Container</h2>
+    <p>Die Testkarten haben absichtlich keinen Rahmen und kein Padding,
+        damit die Rechnung nur Basisbreite, Wachstum und Lücken enthält.</p>
+    <h3>Alle Karten: flex: 1 1 90px</h3>
+    <p>Vorhersage: 190px / 190px / 190px.</p>
+    <div class="messfenster">
+        <div class="messreihe gleich">
+            <div>190px</div><div>190px</div><div>190px</div>
+        </div>
+    </div>
+
+    <h3>Nur mittlere Karte: flex: 2 1 90px</h3>
+    <p>Vorhersage: 165px / 240px / 165px.</p>
+    <div class="messfenster">
+        <div class="messreihe gewichtet">
+            <div>165px</div><div>240px</div><div>165px</div>
+        </div>
+    </div>
+    <p>Die Beschriftungen sind die Vorhersagen, keine Messwerte.
+        Zum Prüfen in den DevTools jede Karte auswählen und die tatsächliche Breite ablesen.
+        Auf kleinen Bildschirmen ist nur der 600px-Messbereich seitlich scrollbar.</p>
+    <h2>3. Merch-Stand bei 400px</h2>
+    <p>Dieser Vorschau-Rahmen lädt dieselbe index.html mit genau 400px Breite.
+        Für den eigenen DevTools-Test die Merch-Seite direkt öffnen und 400px einstellen.</p>
+    <div class="messfenster">
+        <iframe class="mobilvorschau" src="index.html" title="Merch-Stand bei 400 Pixel Breite"></iframe>
+    </div>
+</body>
+</html>
